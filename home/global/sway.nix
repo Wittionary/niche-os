@@ -44,9 +44,10 @@
     windowManager.sway = {
       enable = true;
       config = rec {
-        modifier = "Mod4";
+        modifier = "Mod4"; # Mod4 = Win/Meta
         # Use kitty as default terminal
         terminal = "kitty";
+        menu = "bemenu-run --center --ignorecase --line-height 28 --width-factor 0.4 --list 5 down --fixed-height --prompt '' --fn 'asdf 26' --fb '#1e1e2e' --ff '#cdd6f4' --nb '#1e1e2e' --nf '#cdd6f4' --tb '#1e1e2e' --hb '#f9e2af' --tf '#f38ba8' --hf '#1e1e2e' --af '#cdd6f4' --ab '#1e1e2e'";
         startup = [
           # Launch terminal on start
           { command = terminal; }
@@ -147,7 +148,90 @@
     timeouts = [
       { timeout = 15*60; command = "${pkgs.swaylock}/bin/swaylock -f"; }
       #{ timeout = 60*60; command = "${pkgs.systemd}/bin/systemctl suspend"; } # how do I make the server NOT suspend?
-  ];
+    ];
+  };
 
+  programs.wofi = {
+    enable = true;
+    settings = { # wofi(5)
+      show = "run";
+    };
+    # https://github.com/calthejuggler/awesome-wofi/blob/main/themes/bluethink/style.css
+#     style = ''
+#       window {
+#           font-family: "DejaVu Sans", "Font Awesome 5 Free";
+#           margin: 0px;
+#           border: 1px solid rgba(0, 0, 0, 0.9);
+#           background-color: rgba(2, 13, 56, 0.6);
+#           border-radius: 10px;
+#       }
+#
+#       #input {
+#           margin: 5px;
+#           border: none;
+#           color: #f8f8f2;
+#           background-color: rgba(2, 18, 79, 0.6);
+#       }
+#
+#       #inner-box {
+#           margin: 5px;
+#           border: none;
+#           background-color: transparent;
+#       }
+#
+#       #outer-box {
+#           margin: 5px;
+#           border: none;
+#           background-color: transparent;
+#       }
+#
+#       #scroll {
+#           margin: 0px;
+#           border: none;
+#       }
+#
+#       #text {
+#           margin: 5px;
+#           border: none;
+#           color: #c5c8c6;
+#       }
+#
+#       #entry {
+#           border: none;
+#       }
+#
+#       #entry:focus {
+#           border: none;
+#       }
+#
+#       #entry:selected {
+#           background-color: rgba(2, 18, 79, 0.6);
+#           border-radius: 5px;
+#           border: none;
+#       }
+#     '';
+  };
+
+  programs.bemenu = {
+    enable = true;
+    # see bemenu(1)
+    settings = { # bemenu-run --center --ignorecase --line-height 28 --width-factor 0.4 --list 5 down --fixed-height --counter always --prompt "launch" --fn "asdf 26" --fb "#1e1e2e" --ff "#cdd6f4" --nb "#1e1e2e" --nf "#cdd6f4" --tb "#1e1e2e" --hb "#1e1e2e" --tf "#f38ba8" --hf "#f9e2af" --af "#cdd6f4" --ab "#1e1e2e"
+      center = true;
+      line-height = 28;
+      prompt = "open sesame";
+      ignorecase = true;
+      fb = "#1e1e2e";
+      ff = "#cdd6f4";
+      nb = "#1e1e2e";
+      nf = "#cdd6f4";
+      tb = "#1e1e2e";
+      hb = "#1e1e2e";
+      tf = "#f38ba8";
+      hf = "#f9e2af";
+      af = "#cdd6f4";
+      ab = "#1e1e2e";
+      width-factor = 0.3;
+      fixed-height = true;
+    };
   };
 }
