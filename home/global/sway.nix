@@ -18,7 +18,7 @@
       * {
          border: none;
          border-radius: 0;
-         font-family: Source Code Pro, ibm-plex, DejaVu Sans;
+         font-family: Source Code Pro, "Font Awesome 7", DejaVu Sans;
       }
       window#waybar {
          background: #16191C;

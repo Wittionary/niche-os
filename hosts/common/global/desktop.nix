@@ -33,6 +33,7 @@
   fonts.packages = with pkgs; [
     ibm-plex
     source-code-pro
+    font-awesome
   ];
 
   services.upower = {
