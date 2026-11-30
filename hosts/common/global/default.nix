@@ -174,8 +174,6 @@
     zsh.enable = true;
   };
 
-  # configuration.nix
-
   services.prometheus.exporters = {
     node = {
       enable = true;
@@ -184,10 +182,6 @@
       group = "node-exporter";
     };
   };
-
-  # SECURITY --------------------------
-  security.polkit.enable = true; # needed for sway
-  security.pam.services.swaylock = { }; # needed for swaylock
 
   # security exceptions -------------
   nixpkgs.config.permittedInsecurePackages = [

@@ -78,21 +78,20 @@
         defaultWorkspace = "workspace number 1";
         bars = [
           {
-            position = "top";
-            # https://docs.gtk.org/Pango/type_func.FontDescription.from_string.html#descrip
-            fonts = {
-              names = [
-                "DejaVu Sans Mono"
-                "Terminus"
-              ];
-              size = 16.0;
-              style = "Bold Semi-Condensed";
-            };
-            # https://i3wm.org/docs/userguide.html#_colors
-            colors = {
-              background = "#0F2E2E";
-            };
-            # statusCommand = "while date +'%A, %b %d %I:%M%P'; do sleep 5; done";
+            # position = "top";
+            # # https://docs.gtk.org/Pango/type_func.FontDescription.from_string.html#descrip
+            # fonts = {
+            #   names = [
+            #     "DejaVu Sans Mono"
+            #     "Terminus"
+            #   ];
+            #   size = 16.0;
+            #   style = "Bold Semi-Condensed";
+            # };
+            # # https://i3wm.org/docs/userguide.html#_colors
+            # colors = {
+            #   background = "#0F2E2E";
+            # };
             command = "waybar";
           }
         ];
@@ -154,7 +153,7 @@
   programs.bemenu = {
     enable = true;
     # see bemenu(1)
-    settings = { # bemenu-run --center --ignorecase --line-height 28 --width-factor 0.4 --list 5 down --fixed-height --counter always --prompt "launch" --fn "asdf 26" --fb "#1e1e2e" --ff "#cdd6f4" --nb "#1e1e2e" --nf "#cdd6f4" --tb "#1e1e2e" --hb "#1e1e2e" --tf "#f38ba8" --hf "#f9e2af" --af "#cdd6f4" --ab "#1e1e2e"
+    settings = { # bemenu-run --center --ignorecase --line-height 28 --width-factor 0.4 --list 5 down --fixed-height --prompt '' --fn 'asdf 26' --fb '#1e1e2e' --ff '#cdd6f4' --nb '#1e1e2e' --nf '#cdd6f4' --tb '#1e1e2e' --hb '#f9e2af' --tf '#f38ba8' --hf '#1e1e2e' --af '#cdd6f4' --ab '#1e1e2e' --border 3 --bdr '#f9e2af' --border-radius 3
       center = true;
       line-height = 28;
       prompt = "open sesame";
