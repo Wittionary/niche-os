@@ -47,7 +47,7 @@
         modifier = "Mod4"; # Mod4 = Win/Meta
         # Use kitty as default terminal
         terminal = "kitty";
-        menu = "bemenu-run --center --ignorecase --line-height 28 --width-factor 0.4 --list 5 down --fixed-height --prompt '' --fn 'asdf 26' --fb '#1e1e2e' --ff '#cdd6f4' --nb '#1e1e2e' --nf '#cdd6f4' --tb '#1e1e2e' --hb '#f9e2af' --tf '#f38ba8' --hf '#1e1e2e' --af '#cdd6f4' --ab '#1e1e2e'";
+        menu = "bemenu-run --center --ignorecase --line-height 28 --width-factor 0.4 --list 5 down --fixed-height --prompt '' --fn 'asdf 26' --fb '#1e1e2e' --ff '#cdd6f4' --nb '#1e1e2e' --nf '#cdd6f4' --tb '#1e1e2e' --hb '#f9e2af' --tf '#f38ba8' --hf '#1e1e2e' --af '#cdd6f4' --ab '#1e1e2e' --border 3 --bdr '#f9e2af' --border-radius 3";
         startup = [
           # Launch terminal on start
           { command = terminal; }

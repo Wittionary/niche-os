@@ -341,7 +341,6 @@
                 # source: https://richardwong.io/post/linux/2021-07-10-sway-guide/
                 echo -e "// applications
       \t Mod + Enter -> open terminal
-      \t Mod + D -> open wofi to search and open applications
       \t Mod + Shift + Q -> kill current focused application
 
       // navigating within workspace
@@ -382,10 +381,6 @@
       \t Print -> screenshot whole screen
       \t Brightness keys -> control brightness
       \t Sound keys -> control sound
-
-      // sway
-      \t Mod + Shift + C -> reload config
-      \t Mod + Shift + E -> quit sway"
             }
 
             whereami() { # determine which cloud provider and kubernetes' contexts I'm under and display
