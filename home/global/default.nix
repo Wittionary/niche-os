@@ -277,7 +277,7 @@
             working_dir="%{$bg[blue]%}%(4~|../%2~|%~)"
             priv_shell="%(!.✨.)"
             exit_code="%(?.😀.💩)"
-            PS1="%B$kube_context$active_acct_display$working_dir$priv_shell$exit_code%b%{$reset_color%} "
+            PS1="%B$hostname$kube_context$active_acct_display$working_dir$priv_shell$exit_code%b%{$reset_color%} "
 
             left_boundary="%{$fg[red]%}(%{$reset_color%}"
             time="%T"
@@ -374,13 +374,7 @@
       // navigate workspaces
       \t Mod + <num> -> go to the num-th workspace
         \t <num> is any number from 0 to 9
-      \t Mod + PageUp/PageDown -> move the the left/right workspace
-
-      // Custom utilities enabled by the Fedora Post-install guide
-      \t Shift + Print -> select and screenshot
-      \t Print -> screenshot whole screen
-      \t Brightness keys -> control brightness
-      \t Sound keys -> control sound
+      \t Mod + PageUp/PageDown -> move the the left/right workspace"
             }
 
             whereami() { # determine which cloud provider and kubernetes' contexts I'm under and display
