@@ -74,10 +74,7 @@
             ./hosts/starmachine
             # add your model from this list: https://github.com/NixOS/nixos-hardware/blob/master/flake.nix
             nixos-hardware.nixosModules.common-cpu-amd
-            # cancels out 'nouveau' - nixos-hardware.nixosModules.common-gpu-nvidia-nonprime
             nixos-hardware.nixosModules.common-pc
-            # nixos-hardware.nixosModules.common-pc-ssd # not sure if needed
-            # nixos-hardware.nixosModules.common-hidpi # not sure if needed
           ];
         };
 
@@ -90,21 +87,6 @@
           ];
         };
       };
-
-      # Remote deployments ---------------------------------------------------------------
-      deploy.nodes.monolith = {
-        hostname = "monolith";
-        # interactiveSudo = true;
-        profiles.system = {
-
-          user = "root";
-          sshUser = "witt";
-          path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.monolith;
-        };
-      };
-
-      # This is highly advised and will prevent many possible deploy-rs mistakes
-      checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
 
       # Standalone home-manager configuration entrypoint ---------------------------------------------------------------
       # Available through 'home-manager --flake .#your-username@your-hostname'
@@ -149,5 +131,28 @@
           ];
         };
       };
+
+      # Remote deployments ---------------------------------------------------------------
+      deploy.nodes.monolith = {
+        hostname = "monolith"; # does this need to be IP for local deploy? Or tshoot mullvad local DNS issue
+        profilesOrder = [ "system" "home-manager" ];
+        profiles = {
+          system = {
+            path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.monolith;
+            user = "root";
+            sshUser = "witt";
+            fastConnection = true;
+          };
+          home-manager = {
+            path = deploy-rs.lib.x86_64-linux.activate.home-manager self.homeConfigurations."witt@monolith";
+            user = "witt";
+            sshUser = "witt";
+            fastConnection = true;
+          };
+        };
+      };
+
+      # This is highly advised and will prevent many possible deploy-rs mistakes
+      checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
     };
 }

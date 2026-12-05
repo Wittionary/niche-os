@@ -18,19 +18,24 @@
       ];
       DNSOverTLS = true;
       DNSSEC = false; # because NextDNS handles this
+      FallbackDNS = [
+        "149.112.112.112" # These are all Quad9
+        "9.9.9.9"
+        "2620:fe::9"
+        "2620:fe::fe"
+      ];
     };
   };
 
   networking.hosts = {
     # example: "0.0.0.0" = [ "site-to-block.net" ];
+    "192.168.1.100" = [ "monolith" ];
   };
 
   services.mullvad-vpn = {
     enable = true;
-    enableEarlyBootBlocking = false; # TODO: change to true after 2026-10-18
-    enableExcludeWrapper = true; # TODO: change to false after 2026-10-18
-
-
+    enableEarlyBootBlocking = true;
+    enableExcludeWrapper = false;
   };
 
   services.openssh = {

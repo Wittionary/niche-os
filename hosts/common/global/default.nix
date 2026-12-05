@@ -1,7 +1,6 @@
 {
   inputs,
   lib,
-  config,
   pkgs,
   ...
 }:
@@ -109,6 +108,7 @@
     claude-code
     codex # OpenAI
     codex-acp
+    deploy-rs
     dotnetCorePackages.sdk_10_0-bin
     git
     git-credential-manager
@@ -127,6 +127,7 @@
     btop
     curl
     deltachat-desktop
+    dig
     file
     fluffychat
     # mumble # client
@@ -138,6 +139,8 @@
     webcord
 
     # privacy / anonymity-based
+    dino
+    gajim
     i2p # https://geti2p.net/en/about/intro
     mullvad # CLI tool for the VPN client
     signal-desktop
@@ -146,6 +149,8 @@
     tutanota-desktop
 
     # system
+    playerctl # media controls
+    swayosd # on-screen display of media key usage
 
     # terminal
     cowsay
@@ -159,7 +164,7 @@
     nh = {
       enable = true;
       clean.enable = true;
-      clean.extraArgs = "--keep-since 60d --keep 10";
+      clean.extraArgs = "--keep-since 60d --keep 7";
       flake = "/home/witt/git/niche-os"; # TODO: have this take in variables
     };
 
@@ -171,8 +176,6 @@
     zsh.enable = true;
   };
 
-  # configuration.nix
-
   services.prometheus.exporters = {
     node = {
       enable = true;
@@ -181,18 +184,6 @@
       group = "node-exporter";
     };
   };
-
-  # TODO: uncomment + update flake
-  # services.llama-cpp = {
-  #   enable = true;
-  #   settings = { # https://search.nixos.org/options?channel=unstable&query=llama-cpp&type=options#show=option%253Aservices.llama-cpp.settings
-  #     port = 12000;
-  #   };
-  # };
-
-  # SECURITY --------------------------
-  security.polkit.enable = true; # needed for sway
-  security.pam.services.swaylock = { }; # needed for swaylock
 
   # security exceptions -------------
   nixpkgs.config.permittedInsecurePackages = [

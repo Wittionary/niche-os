@@ -2,6 +2,7 @@
   inputs,
   lib,
   config,
+  pkgs,
   ...
 }:
 {
@@ -17,15 +18,23 @@
       * {
          border: none;
          border-radius: 0;
-         font-family: Source Code Pro;
-       }
-       window#waybar {
+         font-family: Source Code Pro, "Font Awesome 7", DejaVu Sans;
+      }
+      window#waybar {
          background: #16191C;
          color: #AAB2BF;
-       }
-       #workspaces button {
-         padding: 0 5px;
-       }
+      }
+      #workspaces button {
+        padding: 0 5px;
+      }
+      #workspaces button.focused,
+      #workspaces button.active {
+        color: #3EC1C1;
+        background: #0F2E2E;
+        border-bottom: 3px solid white;
+      }
+
+
     '';
   };
 
@@ -35,9 +44,10 @@
     windowManager.sway = {
       enable = true;
       config = rec {
-        modifier = "Mod4";
+        modifier = "Mod4"; # Mod4 = Win/Meta
         # Use kitty as default terminal
         terminal = "kitty";
+        menu = "bemenu-run --center --ignorecase --line-height 28 --width-factor 0.4 --list 5 down --fixed-height --prompt '' --fn 'asdf 26' --fb '#1e1e2e' --ff '#cdd6f4' --nb '#1e1e2e' --nf '#cdd6f4' --tb '#1e1e2e' --hb '#f9e2af' --tf '#f38ba8' --hf '#1e1e2e' --af '#cdd6f4' --ab '#1e1e2e' --border 3 --bdr '#f9e2af' --border-radius 3";
         startup = [
           # Launch terminal on start
           { command = terminal; }
@@ -46,10 +56,11 @@
         keybindings = let
           modifier = config.wayland.windowManager.sway.config.modifier;
         in lib.mkOptionDefault {
-          "${modifier}+Return" = "exec ${config.wayland.windowManager.sway.config.terminal}";
+          "${modifier}+d" = "exec ${config.wayland.windowManager.sway.config.terminal}";
           "${modifier}+Shift+q" = "kill";
-          "${modifier}+d" = "exec ${config.wayland.windowManager.sway.config.menu}";
+          "${modifier}+Return" = "exec ${config.wayland.windowManager.sway.config.menu}";
           "${modifier}+x" = "move workspace to output next"; # do not work :/
+          "${modifier}+Shift+l" = "exec swaylock";
           "F1" = "workspace number 1";
           "F2" = "workspace number 2";
           "F3" = "workspace number 3";
@@ -67,26 +78,26 @@
         defaultWorkspace = "workspace number 1";
         bars = [
           {
-            position = "top";
-            # https://docs.gtk.org/Pango/type_func.FontDescription.from_string.html#descrip
-            fonts = {
-              names = [
-                "DejaVu Sans Mono"
-                "Terminus"
-              ];
-              size = 16.0;
-              style = "Bold Semi-Condensed";
-            };
-            # https://i3wm.org/docs/userguide.html#_colors
-            colors = {
-              background = "#0F2E2E";
-            };
-            statusCommand = "while date +'%A, %b %d %I:%M%P'; do sleep 5; done";
+            # position = "top";
+            # # https://docs.gtk.org/Pango/type_func.FontDescription.from_string.html#descrip
+            # fonts = {
+            #   names = [
+            #     "DejaVu Sans Mono"
+            #     "Terminus"
+            #   ];
+            #   size = 16.0;
+            #   style = "Bold Semi-Condensed";
+            # };
+            # # https://i3wm.org/docs/userguide.html#_colors
+            # colors = {
+            #   background = "#0F2E2E";
+            # };
+            command = "waybar";
           }
         ];
         output = {
           "*" = {
-            bg = "#236767 solid_color";
+            bg = "/home/witt/git/niche-os/wallpapers/flowers-desaturated.jpg stretch #236767"; # fallback color
           };
         };
         gaps.inner = 10;
@@ -98,8 +109,8 @@
     enable = true;
     settings = {
       # TODO: make un-ugly
-      image = "file:///home/witt/git/niche-os/wallpapers/flowers-desaturated.jpg";
-      scaling = "fit";
+      image = "/home/witt/git/niche-os/wallpapers/flowers-desaturated.jpg";
+      scaling = "stretch";
       color = "809ABB";
       # font = TODO;
       font-size = 24;
@@ -125,5 +136,40 @@
   systemd.user.services.swaylock = {
     Unit.Description = "Lock screen";
     Service.ExecStart = "${config.programs.swaylock.package}/bin/swaylock";
+  };
+
+  services.swayidle = {
+    enable = true;
+    events = {
+      "before-sleep" = "${pkgs.swaylock}/bin/swaylock -f";
+      "lock" = "lock";
+    };
+    timeouts = [
+      { timeout = 15*60; command = "${pkgs.swaylock}/bin/swaylock -f"; }
+      #{ timeout = 60*60; command = "${pkgs.systemd}/bin/systemctl suspend"; } # how do I make the server NOT suspend?
+    ];
+  };
+
+  programs.bemenu = {
+    enable = true;
+    # see bemenu(1)
+    settings = { # bemenu-run --center --ignorecase --line-height 28 --width-factor 0.4 --list 5 down --fixed-height --prompt '' --fn 'asdf 26' --fb '#1e1e2e' --ff '#cdd6f4' --nb '#1e1e2e' --nf '#cdd6f4' --tb '#1e1e2e' --hb '#f9e2af' --tf '#f38ba8' --hf '#1e1e2e' --af '#cdd6f4' --ab '#1e1e2e' --border 3 --bdr '#f9e2af' --border-radius 3
+      center = true;
+      line-height = 28;
+      prompt = "open sesame";
+      ignorecase = true;
+      fb = "#1e1e2e";
+      ff = "#cdd6f4";
+      nb = "#1e1e2e";
+      nf = "#cdd6f4";
+      tb = "#1e1e2e";
+      hb = "#1e1e2e";
+      tf = "#f38ba8";
+      hf = "#f9e2af";
+      af = "#cdd6f4";
+      ab = "#1e1e2e";
+      width-factor = 0.3;
+      fixed-height = true;
+    };
   };
 }
