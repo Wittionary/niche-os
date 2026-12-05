@@ -108,6 +108,7 @@
     claude-code
     codex # OpenAI
     codex-acp
+    deploy-rs
     dotnetCorePackages.sdk_10_0-bin
     git
     git-credential-manager
@@ -126,6 +127,7 @@
     btop
     curl
     deltachat-desktop
+    dig
     file
     fluffychat
     # mumble # client
