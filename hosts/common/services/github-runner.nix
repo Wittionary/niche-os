@@ -13,8 +13,10 @@
       tokenFile = "/home/witt/nixos.token";
       url = "https://github.com/wittionary/home-infra";
       extraPackages = with pkgs; [
+        coreutils
         podman
         podman-compose
+        which
       ];
     };
   };
