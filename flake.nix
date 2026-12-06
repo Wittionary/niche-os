@@ -86,6 +86,14 @@
             # add your model from this list: https://github.com/NixOS/nixos-hardware/blob/master/flake.nix
           ];
         };
+        
+        # bladerunner
+        bladerunner = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs outputs; };
+          modules = [
+            ./hosts/bladerunner
+          ];
+        };
       };
 
       # Standalone home-manager configuration entrypoint ---------------------------------------------------------------
@@ -128,6 +136,16 @@
           modules = [
             ./home/global
             ./home/monolith.nix
+          ];
+        };
+        
+        # bladerunner
+        "witt@bladerunner" = home-manager.lib.homeManagerConfiguration {
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          extraSpecialArgs = { inherit inputs outputs; };
+          modules = [
+            ./home/global
+            ./home/bladerunner.nix
           ];
         };
       };
