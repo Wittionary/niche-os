@@ -21,10 +21,14 @@ On nixOS:
 export HOSTNAME=$(hostname)
 export TEMPLATE_HOST="snowmachine"
 
-mkdir $HOME/git/ && cd $HOME/git/
+mkdir $HOME/git/ -v && cd $HOME/git/ -v
 nix shell nixpkgs#git --extra-experimental-features nix-command --extra-experimental-features flakes
-git clone https://github.com/Wittionary/niche-os.git
+git clone https://github.com/Wittionary/niche-os.git --depth 1 --no-single-branch
 cd $HOME/git/niche-os/
+
+# temp config git
+git config --global user.name "Witt A."
+git config --global user.email "wittionary@users.noreply.github.com"
 
 # TODO: get latest branch or create new one for $HOSTNAME
 echo "NOTE: get latest branch or create new one for \'$HOSTNAME\'"
@@ -46,11 +50,17 @@ echo "NOTE: add new entry to flake.nix"
 sudo rm -rfi /etc/nixos
 sudo ln --symbolic --verbose /home/witt/git/niche-os/ /etc/nixos
 
+# add files to tracking so rebuild picks them up
+git add .
+# do they need to be committed too? I don't think so...
+
 # build nixOS config
-sudo nixos-rebuild switch --flake .#$HOSTNAME
+sudo nixos-rebuild boot --flake .#$HOSTNAME
+shutdown -r
 
 # build home-manager config
-nh home switch .
+cd $HOME/git/niche-os/ && nh home switch .
+echo "Congrats! Last step is to commit your changes and open a PR :)"
 ```
 
 NOTE: after `nixos-rebuild` succeeds, it installs `nh`, but not home-manager - because `home-manager` CLI isn't available until the home-manager config is already ran
