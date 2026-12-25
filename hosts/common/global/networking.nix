@@ -30,6 +30,7 @@
   networking.hosts = {
     # example: "0.0.0.0" = [ "site-to-block.net" ];
     "192.168.1.100" = [ "monolith" ];
+    "192.168.1.101" = [ "bladerunner" ];
   };
 
   services.mullvad-vpn = {
