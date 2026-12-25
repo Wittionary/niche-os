@@ -126,7 +126,7 @@
   programs.git = {
     enable = true;
     settings = {
-      user.name = "Witt Allen";
+      user.name = "Witt";
       user.email = "wittionary@users.noreply.github.com";
       init = {
         defaultBranch = "main";
@@ -207,6 +207,7 @@
     enable = true;
     extensions = [
       "csharp"
+      "git-firefly"
       "nix"
       "powershell"
       "superhtml"

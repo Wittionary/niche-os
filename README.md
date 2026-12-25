@@ -27,7 +27,7 @@ git clone https://github.com/Wittionary/niche-os.git --depth 1 --no-single-branc
 cd $HOME/git/niche-os/
 
 # temp config git
-git config --global user.name "Witt A."
+git config --global user.name "Witt"
 git config --global user.email "wittionary@users.noreply.github.com"
 
 # TODO: get latest branch or create new one for $HOSTNAME
@@ -88,7 +88,16 @@ nh os switch && nh home switch
 After that, you'll probably get a handful of errors and warnings that need to be resolved as a result of deprecations or naming changes.
 
 ## remote deploy
-I use deploy-rs for this. Add [deploy.nix](./hosts/common/features/deploy.nix) to a host's imported modules, update the deploy-rs section of `flake.nix`, get one last manual deploy off on it and run:
+I use deploy-rs for this. 
+To set it up:
+- Add [deploy.nix](./hosts/common/features/deploy.nix) to a host's imported modules
+- Update the deploy-rs section of `flake.nix`
+- Copy the approved deployer private key
+  - `ssh-copy-id -i ~/.ssh/$PRIV_KEY $HOST_IP`
+- Get one last manual deploy off on it
+- From the deploy-er host run:
 ```bash
-nix run nixpkgs#deploy-rs 
+nix run nixpkgs#deploy-rs
+# or
+deploy .
 ```
