@@ -30,7 +30,7 @@
   security.sudo.extraRules = [{
     groups = [ "wheel" ];
     commands = [{
-      command = "ALL";
+      command = "ALL"; # this could probably be tightened down to specific nixos commands
       options = [ "NOPASSWD" ];
     }];
   }];
