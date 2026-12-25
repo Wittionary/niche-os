@@ -21,6 +21,11 @@
       url = "github:NixOS/nixos-hardware/master";
     };
 
+    # remote deploy!
+    deploy-rs.url = "github:serokell/deploy-rs";
+
+
+
     # hosts file provider - https://github.com/StevenBlack/hosts#nix-flake
     # stevenblack-hosts.url = "github:StevenBlack/hosts/master";
   };
@@ -32,13 +37,14 @@
       home-manager,
       # stevenblack-hosts,
       nixos-hardware,
+      deploy-rs,
       ...
     }@inputs:
     let
       inherit (self) outputs;
     in
     {
-      # NixOS configuration entrypoint
+      # NixOS configuration entrypoint ---------------------------------------------------------------
       # Available through 'nixos-rebuild --flake .#your-hostname'
       nixosConfigurations = {
         # Yoga laptop - mainly for nixOS development
@@ -68,15 +74,29 @@
             ./hosts/starmachine
             # add your model from this list: https://github.com/NixOS/nixos-hardware/blob/master/flake.nix
             nixos-hardware.nixosModules.common-cpu-amd
-            # cancels out 'nouveau' - nixos-hardware.nixosModules.common-gpu-nvidia-nonprime
             nixos-hardware.nixosModules.common-pc
-            # nixos-hardware.nixosModules.common-pc-ssd # not sure if needed
-            # nixos-hardware.nixosModules.common-hidpi # not sure if needed
+          ];
+        };
+
+        # monolith
+        monolith = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs outputs; };
+          modules = [
+            ./hosts/monolith
+            # add your model from this list: https://github.com/NixOS/nixos-hardware/blob/master/flake.nix
+          ];
+        };
+        
+        # bladerunner
+        bladerunner = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs outputs; };
+          modules = [
+            ./hosts/bladerunner
           ];
         };
       };
 
-      # Standalone home-manager configuration entrypoint
+      # Standalone home-manager configuration entrypoint ---------------------------------------------------------------
       # Available through 'home-manager --flake .#your-username@your-hostname'
       homeConfigurations = {
         # Yoga laptop - mainly for nixOS development
@@ -108,6 +128,49 @@
             ./home/starmachine.nix
           ];
         };
+
+        # monolith
+        "witt@monolith" = home-manager.lib.homeManagerConfiguration {
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          extraSpecialArgs = { inherit inputs outputs; };
+          modules = [
+            ./home/global
+            ./home/monolith.nix
+          ];
+        };
+        
+        # bladerunner
+        "witt@bladerunner" = home-manager.lib.homeManagerConfiguration {
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          extraSpecialArgs = { inherit inputs outputs; };
+          modules = [
+            ./home/global
+            ./home/bladerunner.nix
+          ];
+        };
       };
+
+      # Remote deployments ---------------------------------------------------------------
+      deploy.nodes.monolith = {
+        hostname = "monolith"; # does this need to be IP for local deploy? Or tshoot mullvad local DNS issue
+        profilesOrder = [ "system" "home-manager" ];
+        profiles = {
+          system = {
+            path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.monolith;
+            user = "root";
+            sshUser = "witt";
+            fastConnection = true;
+          };
+          home-manager = {
+            path = deploy-rs.lib.x86_64-linux.activate.home-manager self.homeConfigurations."witt@monolith";
+            user = "witt";
+            sshUser = "witt";
+            fastConnection = true;
+          };
+        };
+      };
+
+      # This is highly advised and will prevent many possible deploy-rs mistakes
+      checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
     };
 }

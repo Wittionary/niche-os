@@ -33,9 +33,12 @@
     storage.settings = {
       storage = {
         driver = "overlay";
-        runroot = "/run/containers/storage";
-        graphroot = "/var/lib/containers/storage";
+        rootless.settings.storage = { # previously was unspecified, may need rootful if I run into issues - and don't want to shoot
+          runroot = "/run/containers/storage";
+          graphroot = "/var/lib/containers/storage";
+        };
         rootless_storage_path = "$HOME/.local/share/containers/storage";
+
 
         options.overlay = {
           mountopt = "nodev,metacopy=on";

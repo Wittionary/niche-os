@@ -70,8 +70,8 @@
     obsidian
     podman
 
-    terraform
-    terragrunt
+    # terraform
+    # terragrunt
     todoist-electron
 
     vivaldi
@@ -126,7 +126,7 @@
   programs.git = {
     enable = true;
     settings = {
-      user.name = "Witt Allen";
+      user.name = "Witt";
       user.email = "wittionary@users.noreply.github.com";
       init = {
         defaultBranch = "main";
@@ -200,7 +200,6 @@
   # BROWSER --------------------------
   programs.librewolf = {
     enable = true;
-    # globalExtensions = [ ];
   };
 
   # ZED IDE --------------------------
@@ -208,6 +207,7 @@
     enable = true;
     extensions = [
       "csharp"
+      "git-firefly"
       "nix"
       "powershell"
       "superhtml"
@@ -278,7 +278,7 @@
             working_dir="%{$bg[blue]%}%(4~|../%2~|%~)"
             priv_shell="%(!.✨.)"
             exit_code="%(?.😀.💩)"
-            PS1="%B$kube_context$active_acct_display$working_dir$priv_shell$exit_code%b%{$reset_color%} "
+            PS1="%B$hostname$kube_context$active_acct_display$working_dir$priv_shell$exit_code%b%{$reset_color%} "
 
             left_boundary="%{$fg[red]%}(%{$reset_color%}"
             time="%T"
@@ -342,7 +342,6 @@
                 # source: https://richardwong.io/post/linux/2021-07-10-sway-guide/
                 echo -e "// applications
       \t Mod + Enter -> open terminal
-      \t Mod + D -> open wofi to search and open applications
       \t Mod + Shift + Q -> kill current focused application
 
       // navigating within workspace
@@ -376,17 +375,7 @@
       // navigate workspaces
       \t Mod + <num> -> go to the num-th workspace
         \t <num> is any number from 0 to 9
-      \t Mod + PageUp/PageDown -> move the the left/right workspace
-
-      // Custom utilities enabled by the Fedora Post-install guide
-      \t Shift + Print -> select and screenshot
-      \t Print -> screenshot whole screen
-      \t Brightness keys -> control brightness
-      \t Sound keys -> control sound
-
-      // sway
-      \t Mod + Shift + C -> reload config
-      \t Mod + Shift + E -> quit sway"
+      \t Mod + PageUp/PageDown -> move the the left/right workspace"
             }
 
             whereami() { # determine which cloud provider and kubernetes' contexts I'm under and display
