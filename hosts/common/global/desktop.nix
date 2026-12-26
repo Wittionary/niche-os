@@ -22,7 +22,13 @@
     cursorTheme.name = "Adwaita";
     settings = {
       skip_selection = true;
-      background.path = "/home/witt/git/niche-os/wallpapers/flowers-desaturated.jpg";
+      background = {
+        path = "/home/witt/git/niche-os/wallpapers/stray-napping-endgame.png";
+      };
+      GTK = {
+        application_prefer_dark_theme = true;
+      };
+
     };
   };
 
