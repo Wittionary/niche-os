@@ -93,8 +93,7 @@ To set it up:
 - Add [deploy.nix](./hosts/common/features/deploy.nix) to a host's imported modules
 - Update the deploy-rs section of `flake.nix`
 - Generate PQ (post-quantum) key
-- Copy the approved deployer private key
-  - `ssh-copy-id -i ~/.ssh/$PRIV_KEY $HOST_IP`
+- Add pub key to `openssh.authorizedKeys.keys`
 - Append to `programs.ssh.extraConfig`
 - Test `ssh $HOSTNAME`
 - Get one last manual deploy off on it
