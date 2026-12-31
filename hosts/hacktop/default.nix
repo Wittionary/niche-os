@@ -33,6 +33,11 @@
   User witt
   PreferredAuthentications publickey
   IdentityFile ~/.ssh/monolith2
+
+  Host bladerunner
+  User witt
+  PreferredAuthentications publickey
+  IdentityFile ~/.ssh/bladerunner
   ";
 
   # Bootloader.

@@ -86,7 +86,7 @@
             # add your model from this list: https://github.com/NixOS/nixos-hardware/blob/master/flake.nix
           ];
         };
-        
+
         # bladerunner
         bladerunner = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs outputs; };
@@ -138,7 +138,7 @@
             ./home/monolith.nix
           ];
         };
-        
+
         # bladerunner
         "witt@bladerunner" = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
@@ -163,6 +163,24 @@
           };
           home-manager = {
             path = deploy-rs.lib.x86_64-linux.activate.home-manager self.homeConfigurations."witt@monolith";
+            user = "witt";
+            sshUser = "witt";
+            fastConnection = true;
+          };
+        };
+      };
+      deploy.nodes.bladerunner = {
+        hostname = "bladerunner";
+        profilesOrder = [ "system" "home-manager" ];
+        profiles = {
+          system = {
+            path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.bladerunner;
+            user = "root";
+            sshUser = "witt";
+            fastConnection = true;
+          };
+          home-manager = {
+            path = deploy-rs.lib.x86_64-linux.activate.home-manager self.homeConfigurations."witt@bladerunner";
             user = "witt";
             sshUser = "witt";
             fastConnection = true;

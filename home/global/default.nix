@@ -270,9 +270,10 @@
             # if last command exited 0 (success) then show happy face, else show mad/poo face
             # End bolding text; reset fg and bg colors to default
             logged_in_user="%{$bg[yellow]%}%{$fg[black]%}%n"
+            hostname="%{$bg[yellow]%}%{$fg[black]%}%M"
             kube_context="%{$bg[yellow]%}%{$fg[black]%} $active_kube_context"
 
-            hostname="%{$bg[magenta]%}%{$fg[white]%}%M"
+            old_hostname="%{$bg[magenta]%}%{$fg[white]%}%M"
             active_acct_display="%{$bg[magenta]%}%{$fg[white]%}☁️ $active_acct_az"
 
             working_dir="%{$bg[blue]%}%(4~|../%2~|%~)"
@@ -295,11 +296,13 @@
                     git branch --list
                 elif [[ "$1" == "p" ]]; then
                     git pull
+                elif [[ "$1" == "cm" ]]; then
+                    git commit -m "$2"
                 elif [[ "$1" == "can" ]]; then
                     # Commit all now
                     git add .
                     CommitMessage="Commit All @ $(date +%m-%d-%y) $(date +%H:%M:%S)"
-                    git commit -am $CommitMessage
+                    git commit -am "$CommitMessage"
                 elif [[ "$1" == "ca" ]]; then
                     git add .
                     git commit -am $2
@@ -321,12 +324,26 @@
                     if [[ "$2" != "" ]]; then
                         git checkout $2
                     else
-                        # greps everything but the currently selected branch
-                        git checkout $(
+                        git checkout "$(
                             git branch --list |
-                            grep -v "\*" |
+                            grep -v "\*" | # everything but the currently selected branch
                             sed 's/^[ \t]*//;s/[ \t]*$//' | fzf --height 25% --layout=reverse
+                        )"
+                    fi
+                elif [[ "$1" == "wt" ]]; then
+                    if [[ "$2" == "ch" ]]; then
+                        # Jump to a worktree
+                        local selected=$(
+                            git worktree list |
+                            awk '{print $1}' |
+                            sed "s|$GIT_PATH/||" |
+                            fzf --header="WORKTREES"
                         )
+                        [[ -n "$selected" ]] && cd "$GIT_PATH/$selected" || return
+                    else
+                        # List worktrees (g wt or g wt ls)
+                        git worktree list |
+                        sed "s|$GIT_PATH/||"
                     fi
                 fi
             }
@@ -341,7 +358,7 @@
             swayhelp() {
                 # source: https://richardwong.io/post/linux/2021-07-10-sway-guide/
                 echo -e "// applications
-      \t Mod + Enter -> open terminal
+      \t Mod + Enter -> app launcher
       \t Mod + Shift + Q -> kill current focused application
 
       // navigating within workspace
